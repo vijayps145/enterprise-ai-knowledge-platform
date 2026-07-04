@@ -1,0 +1,24 @@
+services:
+
+  postgres:
+    image: postgres:17
+
+    container_name: enterprise-postgres
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: enterprise_ai
+
+      POSTGRES_USER: enterprise
+
+      POSTGRES_PASSWORD: enterprise123
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
